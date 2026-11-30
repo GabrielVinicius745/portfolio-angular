@@ -164,3 +164,74 @@ Os projetos sairam do `App.jsx` e moram em `src/projetos.js`. A tela os desenha 
 
 O formulario de contato (`src/Contato.jsx`) guarda nome, email e mensagem no estado, com `useState`.
 Ele ainda nao envia nada: avisa e limpa os campos. O envio de verdade chega com a API.
+
+
+### Aula 27: React consome a API Node
+
+O componente principal deixa de importar a lista fixa de `src/projetos.js`: agora consulta `GET /api/projetos` com `fetch` dentro de `useEffect` e guarda a resposta em `useState`. A tela apresenta os estados de carregamento, erro e lista vazia.
+
+Configure a URL pública da API no arquivo `portfolio-react/.env.local` (não versionado):
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+O arquivo `.env.example` serve de modelo. No GitHub Codespaces, use a URL encaminhada da porta 3000, por exemplo `https://SEU-CODESPACE-3000.app.github.dev`, sem acrescentar `/api`. A porta da API precisa estar acessível ao navegador. Depois de mudar o arquivo de ambiente, reinicie o Vite.
+
+Como executar em dois terminais:
+
+```bash
+# Terminal 1 — API e banco
+sudo service mariadb start
+cd api-node
+npm install
+node server.js
+
+# Terminal 2 — React
+cd portfolio-react
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+O navegador deve conseguir abrir `VITE_API_URL/` e `VITE_API_URL/api/projetos`. Se a tela informar erro de rede, confira se a API está rodando e se a URL do Codespace está correta. A API já usa CORS; o front não deve tentar acessar o MariaDB diretamente.
+
+### Aula 28: rotas e área de gestão (Entrega B — nível completo)
+
+O React Router separa a vitrine pública (`/`), o login (`/login`) e a gestão protegida (`/gestao`). A autenticação reaproveita `POST /api/login`, salva o JWT em `localStorage` para sobreviver ao F5 e envia `Authorization: Bearer <token>` nas requisições privadas.
+
+A gestão consulta `GET /api/projetos/todos` e oferece cadastro (`POST`), edição (`PUT`) e exclusão (`DELETE`). Os formulários validam os campos essenciais, exibem mensagens de carregamento/erro/sucesso e atualizam a lista sem recarregar a página. Se a API responder 401 (token expirado ou inválido), o token local é removido e a pessoa volta ao login.
+
+Instalação da dependência e execução:
+
+```bash
+cd portfolio-react
+npm install
+npm run dev
+```
+
+Rotas:
+- `/`: portfólio público, com projetos publicados vindos da API.
+- `/login`: autenticação do administrador.
+- `/gestao`: área privada de cadastro, edição e exclusão.
+- Qualquer caminho desconhecido: página de não encontrado.
+
+**Checklist da Entrega B — nível completo**
+- [x] Componentes, props, lista com `map`, estado e formulário controlado (Aulas 25 e 26).
+- [x] Dados reais da API via `fetch` e `useEffect`, com carregando, erro e lista vazia (Aula 27).
+- [x] React Router com navegação entre páginas públicas e privadas (Aula 28).
+- [x] Login integrado à API, token persistido e enviado no cabeçalho Authorization.
+- [x] Área de gestão protegida, com cadastro, edição e exclusão.
+- [x] Tratamento de token expirado/inválido e mensagens para falhas da API.
+- [x] Instruções para executar API e front em terminais separados.
+
+**Autoavaliação — evidências para conferir antes de enviar**
+- R1 — `portfolio-react/src/Home.jsx` e `portfolio-react/src/api.js`: consumo de `GET /api/projetos` com `fetch`, `useEffect`, `useState`, carregando e erro.
+- R2 — `portfolio-react/src/App.jsx`, `main.jsx` e `RotaPrivada.jsx`: rotas públicas e proteção de `/gestao`.
+- R3 — `Login.jsx` e `AuthContext.jsx`: login real, persistência do token e tratamento de credenciais inválidas.
+- R4 — `Gestao.jsx`: consulta autenticada, POST, PUT, DELETE, validação e atualização sem F5.
+- R5 — esta seção do README: comandos, configuração da URL da API e checklist.
+
+**Testes manuais obrigatórios no Codespace antes da entrega:** abrir `/` com a API ligada e desligada; testar login com senha errada e correta; atualizar `/gestao` com F5; criar, editar e excluir um projeto de teste; testar o acesso a `/gestao` sem token e a resposta após expiração do token. Registrar capturas reais da tela e da aba Network. O GitHub armazena o código, mas não executa o MariaDB/Codespace; portanto, estes testes não são declarados como executados por este commit.
+
+Uso de IA: auxílio na implementação e revisão das Aulas 27 e 28; o aluno deve executar os testes, conferir os resultados e registrar as evidências reais antes da entrega.
