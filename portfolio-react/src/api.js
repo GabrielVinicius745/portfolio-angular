@@ -1,8 +1,7 @@
-// URL-base configurável para localhost ou para a porta encaminhada do Codespace.
 export const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '');
 
 export async function apiRequest(caminho, opcoes = {}) {
-  const { token, headers: headersExtras, ...config } = opcoes;
+  const { token, onUnauthorized, headers: headersExtras, ...config } = opcoes;
   const headers = {
     ...(config.body ? { 'Content-Type': 'application/json' } : {}),
     ...headersExtras,
@@ -23,6 +22,8 @@ export async function apiRequest(caminho, opcoes = {}) {
     try { dados = JSON.parse(texto); }
     catch { dados = { erro: texto }; }
   }
+
+  if (resposta.status === 401 && onUnauthorized) onUnauthorized();
 
   if (!resposta.ok) {
     throw new Error(dados?.erro || dados?.mensagem || `Erro HTTP ${resposta.status}`);

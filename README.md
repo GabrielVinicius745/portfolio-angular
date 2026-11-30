@@ -154,7 +154,7 @@ O front novo nasce em `portfolio-react/` (Vite + React), ao lado do Angular. Par
     npm install
     npm run dev
 
-A tela abre na porta 5173. Por enquanto os projetos sao fixos no `src/App.jsx`; a Aula 27 os traz da API.
+A tela abre na porta 5173. A vitrine usa os dados reais da API Node, consultados em `src/Home.jsx`.
 
 A interface usa os componentes `Cabecalho`, `CardProjeto` e `Rodape`; links GitHub so aparecem quando cadastrados. O rodape identifica o autor do portfolio.
 
@@ -228,8 +228,8 @@ Rotas:
 **Autoavaliação — evidências para conferir antes de enviar**
 - R1 — `portfolio-react/src/Home.jsx` e `portfolio-react/src/api.js`: consumo de `GET /api/projetos` com `fetch`, `useEffect`, `useState`, carregando e erro.
 - R2 — `portfolio-react/src/App.jsx`, `main.jsx` e `RotaPrivada.jsx`: rotas públicas e proteção de `/gestao`.
-- R3 — `Login.jsx` e `AuthContext.jsx`: login real, persistência do token e tratamento de credenciais inválidas.
-- R4 — `Gestao.jsx`: consulta autenticada, POST, PUT, DELETE, validação e atualização sem F5.
+- R3 — `portfolio-react/src/Login.jsx` e `portfolio-react/src/AuthContext.jsx`: login real, persistência do token e tratamento de credenciais inválidas.
+- R4 — `portfolio-react/src/Gestao.jsx`: consulta autenticada, POST, PUT, DELETE, validação e atualização sem F5.
 - R5 — esta seção do README: comandos, configuração da URL da API e checklist.
 
 **Testes manuais obrigatórios no Codespace antes da entrega:** abrir `/` com a API ligada e desligada; testar login com senha errada e correta; atualizar `/gestao` com F5; criar, editar e excluir um projeto de teste; testar o acesso a `/gestao` sem token e a resposta após expiração do token. Registrar capturas reais da tela e da aba Network. O GitHub armazena o código, mas não executa o MariaDB/Codespace; portanto, estes testes não são declarados como executados por este commit.
