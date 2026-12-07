@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Link, Route, Routes } from 'react-router-dom';
 import Home from './Home.jsx';
 import Login from './Login.jsx';
 import Gestao from './Gestao.jsx';
@@ -12,7 +12,7 @@ function App() {
       <Route element={<RotaPrivada />}>
         <Route path="/gestao" element={<Gestao />} />
       </Route>
-      <Route path="*" element={<main><h2>Página não encontrada</h2><p>O endereço informado não existe.</p><a href="/">Voltar ao início</a></main>} />
+      <Route path="*" element={<main><h2>Página não encontrada</h2><p>Este endereço não existe no Portfólio.</p><Link to="/">Voltar para o início</Link></main>} />
     </Routes>
   );
 }

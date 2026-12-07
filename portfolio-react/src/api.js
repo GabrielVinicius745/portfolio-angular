@@ -1,4 +1,4 @@
-export const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '');
+export const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 export async function apiRequest(caminho, opcoes = {}) {
   const { token, onUnauthorized, headers: headersExtras, ...config } = opcoes;
@@ -8,6 +8,10 @@ export async function apiRequest(caminho, opcoes = {}) {
   };
 
   if (token) headers.Authorization = `Bearer ${token}`;
+
+  if (!API_URL) {
+    throw new Error('O endereço da API não foi configurado. Confira o arquivo .env.local.');
+  }
 
   let resposta;
   try {

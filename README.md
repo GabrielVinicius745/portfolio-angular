@@ -32,7 +32,7 @@ Como rodar:
     npm install
     node server.js
 
-A API sobe em http://localhost:3000. Teste com:
+A chave JWT é lida de `api-node/.env` por `process.env.JWT_SECRET`. O arquivo `.env` é ignorado pelo Git; use `.env.example` como modelo e defina uma chave longa e privada. A API sobe em http://localhost:3000. Teste com:
 
     curl -i http://localhost:3000/api/projetos
 
@@ -185,6 +185,8 @@ Como executar em dois terminais:
 sudo service mariadb start
 cd api-node
 npm install
+cp .env.example .env
+# Defina JWT_SECRET no arquivo .env antes de iniciar a API.
 node server.js
 
 # Terminal 2 — React
@@ -235,3 +237,60 @@ Rotas:
 **Testes manuais obrigatórios no Codespace antes da entrega:** abrir `/` com a API ligada e desligada; testar login com senha errada e correta; atualizar `/gestao` com F5; criar, editar e excluir um projeto de teste; testar o acesso a `/gestao` sem token e a resposta após expiração do token. Registrar capturas reais da tela e da aba Network. O GitHub armazena o código, mas não executa o MariaDB/Codespace; portanto, estes testes não são declarados como executados por este commit.
 
 Uso de IA: auxílio na implementação e revisão das Aulas 27 e 28; o aluno deve executar os testes, conferir os resultados e registrar as evidências reais antes da entrega.
+
+### Aula 29: publicação no GitHub Pages
+
+O front React é publicado em:
+
+https://gabrielvinicius745.github.io/portfolio-angular/
+
+O GitHub Pages entrega os arquivos estáticos que ficam em `docs/`, na raiz do repositório. A API Node e o MariaDB continuam no Codespace; o navegador acessa a API pelo endereço configurado em `portfolio-react/.env.local`.
+
+#### Onde mora cada peça
+
+- Front-end React: `portfolio-react/`.
+- API Node: `api-node/`.
+- Banco de dados e estrutura SQL: `sql/`.
+- Arquivos publicados: `docs/`, gerados pelo comando `npm run publicar`.
+
+#### Configuração e publicação
+
+Na pasta `portfolio-react/`, copie o modelo de ambiente e confira a URL encaminhada da porta 3000:
+
+```bash
+cp .env.example .env.local
+```
+
+O arquivo `.env.local` não deve ser enviado ao Git. Se o endereço do Codespace mudar, atualize `VITE_API_URL` nesse arquivo e gere a publicação novamente. O endereço da API não é uma senha, mas o endereço encaminhado pode mudar quando o Codespace for recriado.
+
+Para gerar os arquivos do site:
+
+```bash
+cd portfolio-react
+npm install
+npm run publicar
+cd ..
+git add docs portfolio-react README.md
+git commit -m "Aula 29: build, pasta docs e o Portfolio publicado no GitHub Pages"
+git push
+```
+
+O script `publicar` usa o caminho do repositório em `--base`, gera os arquivos em `../docs` e copia `index.html` para `404.html`, para que o roteador consiga tratar endereços como `/gestao` no GitHub Pages.
+
+No GitHub, abra Settings > Pages. Em Build and deployment, selecione Deploy from a branch, escolha `main` e a pasta `/docs`, e salve. Essa configuração é feita uma vez.
+
+#### Com a API e sem a API
+
+| Tela | Com a API ligada | Com a API desligada |
+| --- | --- | --- |
+| Início / projetos | Consulta os projetos publicados no banco pela API. | Exibe os projetos do arquivo `public/projetos-reserva.json` e informa que está usando uma cópia de reserva. |
+| Catálogo | Consulta as tecnologias ativas pela API. | Exibe as tecnologias de `public/tecnologias-reserva.json` e informa que está usando uma cópia de reserva. |
+| Gestão | Permite consultar, cadastrar, editar e excluir projetos com autenticação. | Informa que a API está indisponível; as operações de CRUD precisam da API ligada. |
+
+#### O que muda sem publicar novamente
+
+Um novo projeto cadastrado na gestão é salvo no banco pela API. Como o site consulta os dados da API, esse projeto pode aparecer na próxima consulta sem gerar outro build. Já uma alteração no código, no layout ou no CSS não muda os arquivos que já estão em `docs/`: é necessário executar `npm run publicar`, enviar a pasta `docs/` ao Git e aguardar o GitHub Pages atualizar o site.
+
+Antes de apresentar o portfólio, confira o link público, teste a rota `/gestao` digitando o endereço diretamente, teste um endereço inexistente e verifique o comportamento com a API desligada. Para usar a gestão, ligue o banco e a API no Codespace e mantenha a porta 3000 acessível.
+
+Uso de IA: auxílio na implementação e revisão da Aula 29; o aluno deve executar o build, conferir a publicação e realizar os testes no Codespace antes de enviar a entrega.

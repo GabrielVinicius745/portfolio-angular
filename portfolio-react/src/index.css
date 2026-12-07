@@ -24,11 +24,13 @@ nav a.active { text-decoration: underline; font-weight: bold; }
 .link-nav { background: transparent; color: #fff; padding: 0; margin-left: 16px; }
 .erro { color: #b42318; background: #fff0ef; border: 1px solid #f2b8b5; border-radius: 8px; padding: 12px; }
 .sucesso { color: #216e39; background: #eaf7ee; border: 1px solid #b7dfc2; border-radius: 8px; padding: 12px; }
+.aviso-reserva { color: #7a4b00; background: #fff7df; border: 1px solid #f0d58a; border-radius: 8px; padding: 12px; }
 .pagina-form, .painel-form { max-width: 680px; }
 .painel-form { background: #fff; border: 1px solid #d9dee8; border-radius: 12px; padding: 20px; margin: 20px 0; }
 .painel-form h3 { margin-top: 0; }
 input:focus, textarea:focus, select:focus, button:focus-visible, a:focus-visible { outline: 3px solid #9bb5f4; outline-offset: 2px; }
 select { display: block; width: 100%; margin-top: 4px; padding: 8px; border: 1px solid #d9dee8; border-radius: 8px; font: inherit; background: #fff; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 button:disabled { opacity: .65; cursor: wait; }
 .acoes-form, .acoes-item { display: flex; flex-wrap: wrap; gap: 8px; }
 .secundario { background: #64748b; }

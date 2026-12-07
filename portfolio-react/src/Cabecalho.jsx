@@ -9,8 +9,8 @@ function Cabecalho() {
       <h1><Link to="/">Meu Portfólio</Link></h1>
       <nav aria-label="Navegação principal">
         <NavLink to="/" end>Início</NavLink>
-        <a href="/#projetos">Projetos</a>
-        <a href="/#contato">Contato</a>
+        <Link to="/#projetos">Projetos</Link>
+        <Link to="/#contato">Contato</Link>
         {autenticado ? (
           <>
             <NavLink to="/gestao">Gestão</NavLink>

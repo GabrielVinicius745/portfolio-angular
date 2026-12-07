@@ -1,4 +1,6 @@
 // api-node/server.js - API do Portfolio em Node (Aulas 21 a 24)
+const fs = require('node:fs');
+if (fs.existsSync('.env')) require('node:process').loadEnvFile('.env');
 const express = require('express');
 const cors = require('cors');
 const bcrypt = require('bcryptjs');
@@ -7,9 +9,11 @@ const pool = require('./db');
 
 const app = express();
 const PORTA = 3000;
-// A chave que assina os tokens. Fica aqui so ate a Aula 29, quando vai para o .env.
-// Antes de abrir a API ao publico, substitua esta frase por uma longa, escolhida por voce.
-const SEGREDO = 'troque-por-uma-frase-longa-que-so-voce-sabe';
+const SEGREDO = process.env.JWT_SECRET;
+
+if (!SEGREDO) {
+  throw new Error('Defina JWT_SECRET no arquivo .env antes de iniciar a API.');
+}
 
 app.use(cors());
 app.use(express.json());
